@@ -1,0 +1,25 @@
+# Flutter Native Splash Configuration
+# Run: dart run flutter_native_splash:create
+
+flutter_native_splash:
+  # Background color (used if no image provided)
+  color: "#4F46E5"
+
+  # App icon (centered on splash)
+  image_android: "assets/icon/app_icon.png"
+  image_ios: "assets/icon/app_icon.png"
+
+  # Android 12+ splash screen
+  android_12:
+    image: "assets/icon/app_icon.png"
+    color: "#4F46E5"
+
+  # Web splash (optional)
+  web: false
+
+  # Fullscreen
+  fullscreen: true
+
+  # Platform specific
+  android: true
+  ios: true

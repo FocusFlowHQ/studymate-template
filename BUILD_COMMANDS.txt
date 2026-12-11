@@ -1,0 +1,63 @@
+==========================================
+EXACT COMMANDS TO RUN IN YOUR TERMINAL
+==========================================
+
+cd C:\Flutter_Projects\student_academic_template
+
+# STEP 1: Get dependencies (optional - already done)
+flutter pub get
+
+# STEP 2: DELETE ALL OLD GENERATED FILES
+Get-ChildItem -Path lib -Recurse -Filter "*.g.dart" | Remove-Item -Force -ErrorAction SilentlyContinue
+Get-ChildItem -Path lib -Recurse -Filter "*.freezed.dart" | Remove-Item -Force -ErrorAction SilentlyContinue
+
+# STEP 3: GENERATE FRESH CODE (SIMPLE HIVE MODELS NOW)
+dart run build_runner build --delete-conflicting-outputs
+
+# STEP 4: NOW RUN THE APP
+flutter run
+
+
+==========================================
+WHAT CHANGED:
+==========================================
+
+SWITCHED HIVE MODELS TO SIMPLE PATTERN (like exam_companion):
+
+- exam_hive_model.dart: Plain class with @HiveType, @HiveField
+- note_hive_model.dart: Plain class with @HiveType, @HiveField
+- subject_hive_model.dart: Plain class with @HiveType, @HiveField
+
+NO MORE FREEZED ON HIVE MODELS - avoids all generation issues!
+
+Regular models (exam_model, note_model, etc.) still use Freezed for:
+- copyWith, equality, toString
+- JSON serialization (fromJson/toJson)
+
+==========================================
+EXPECTED OUTPUT FROM build_runner:
+==========================================
+
+Should generate 11 files:
+- exam_model.freezed.dart + exam_model.g.dart
+- note_model.freezed.dart + note_model.g.dart
+- subject_model.freezed.dart + subject_model.g.dart
+- study_stats_model.freezed.dart + study_stats_model.g.dart
+- exam_hive_model.g.dart (Hive adapter only)
+- note_hive_model.g.dart (Hive adapter only)
+- subject_hive_model.g.dart (Hive adapter only)
+
+==========================================
+AFTER BUILD_RUNNER SUCCEEDS:
+==========================================
+
+# Run the app
+flutter run
+
+# Generate app icons & splash
+dart run flutter_native_splash:create
+
+# Build release for CodeCanyon
+flutter build apk --release
+# OR
+flutter build appbundle --release
